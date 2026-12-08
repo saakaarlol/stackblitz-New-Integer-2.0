@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn about positive integers, negative integers, zero, number lines, opposites and absolute value.">
+<title>Integer World | Interactive Integer Guide</title>
+
+<style>
+:root {
+  --navy: #172554;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --purple: #5b4bdb;
+  --blue: #168cdb;
+  --green: #159b69;
+  --red: #dc4b55;
+  --gold: #d99a18;
+  --shadow: 0 14px 40px #17255414;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f7f8ff;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #172554;
+  color: white;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 5px 25px #0f172a25;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 1.3rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 8px 11px;
+  border-radius: 10px;
+  color: #e0e7ff;
+}
+
+nav a:hover {
+  background: #ffffff20;
+  color: white;
+}
+
+/* HERO */
+
+.hero {
+  padding: 90px 20px 80px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 20%, #c4b5fd 0, transparent 30%),
+    radial-gradient(circle at 85% 15%, #93c5fd 0, transparent 28%),
+    linear-gradient(135deg, #eef2ff, #f5f3ff 55%, #e0f2fe);
+}
+
+.eyebrow {
+  display: inline-block;
+  background: white;
+  color: var(--purple);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5.3rem);
+  line-height: 1.08;
+  color: var(--navy);
+  margin: 20px auto;
+}
+
+.hero h1 span {
+  color: var(--purple);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 760px;
+  margin: 0 auto 28px;
+  color: #475569;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 13px;
+  padding: 12px 20px;
+  background: var(--purple);
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.btn.secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid #dbe2f0;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 38px;
+}
+
+.stat {
+  background: #ffffffbd;
+  border: 1px solid white;
+  padding: 12px 20px;
+  border-radius: 15px;
+  min-width: 125px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+/* GENERAL SECTIONS */
+
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+section {
+  padding: 72px 0;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 35px;
+}
+
+.kicker {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .75rem;
+  color: var(--purple);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--navy);
+  margin: 8px 0 12px;
+}
+
+.section-head p {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e7eaf4;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.card .symbol {
+  font-size: 2rem;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin: 8px 0;
+  color: var(--navy);
+}
+
+.card p {
+  color: #526078;
+}
+
+.card .big {
+  font-size: 1.55rem;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.positive {
+  border-top: 5px solid var(--green);
+}
+
+.positive h3 {
+  color: var(--green);
+}
+
+.negative {
+  border-top: 5px solid var(--red);
+}
+
+.negative h3 {
+  color: var(--red);
+}
+
+.zero {
+  border-top: 5px solid var(--gold);
+}
+
+.zero h3 {
+  color: var(--gold);
+}
+
+.opposites {
+  border-top: 5px solid var(--blue);
+}
+
+.opposites h3 {
+  color: var(--blue);
+}
+
+.note {
+  background: #eef2ff;
+  border-left: 5px solid var(--purple);
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e7eaf4;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.panel h3 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.panel ul {
+  padding-left: 22px;
+  color: #526078;
+}
+
+.panel li {
+  margin: 6px 0;
+}
+
+.formula {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--purple);
+  background: #f1f0ff;
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin: 12px 0;
+  display: inline-block;
+}
+
+/* NUMBER LINE */
+
+.numberline-wrap {
+  background: white;
+  padding: 28px 20px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.numberline-scroll {
+  overflow-x: auto;
+  padding: 25px 5px 10px;
+}
+
+.numberline {
+  display: flex;
+  min-width: 690px;
+  position: relative;
+}
+
+.numberline:before {
+  content: "";
+  height: 5px;
+  background: #334155;
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 28px;
+  border-radius: 5px;
+}
+
+.tick {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  text-align: center;
+  font-weight: 900;
+}
+
+.tick .dot {
+  width: 14px;
+  height: 14px;
+  background: var(--purple);
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--purple);
+  border-radius: 50%;
+  display: block;
+  margin: 21px auto 12px;
+}
+
+.tick.neg {
+  color: var(--red);
+}
+
+.tick.zero-tick {
+  color: var(--gold);
+}
+
+.tick.pos {
+  color: var(--green);
+}
+
+.tick.zero-tick .dot {
+  background: var(--gold);
+  width: 19px;
+  height: 19px;
+  margin-top: 18px;
+}
+
+.line-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.interactive-line {
+  margin-top: 25px;
+  background: #f8faff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.interactive-line label {
+  font-weight: 800;
+  color: var(--navy);
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--purple);
+  margin: 14px 0;
+}
+
+#chosenNumber {
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: var(--purple);
+  text-align: center;
+}
+
+#chosenExplain {
+  text-align: center;
+  color: var(--muted);
+}
+
+/* REAL LIFE EXAMPLES */
+
+.example-list {
+  display: grid;
+  gap: 14px;
+}
+
+.example {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid #e7eaf4;
+}
+
+.example .emoji {
+  font-size: 1.8rem;
+}
+
+.example h3 {
+  color: var(--navy);
+}
+
+.example p {
+  color: var(--muted);
+}
+
+/* PRACTICE */
+
+.pill {
+  display: inline-block;
+  background: #eef2ff;
+  color: #4338ca;
+  border-radius: 30px;
+  padding: 4px 10px;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.practice {
+  background: white;
+  border: 1px solid #e7eaf4;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.practice-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.practice input {
+  min-width: 120px;
+  flex: 1;
+  padding: 11px 13px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.practice button {
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--purple);
+  color: white;
+  font-weight: 800;
+}
+
+#practiceFeedback {
+  margin-top: 12px;
+  font-weight: 800;
+}
+
+/* QUIZ */
+
+.quiz-section {
+  background: linear-gradient(135deg, #312e81, #2563eb);
+  color: white;
+  border-radius: 28px;
+  padding: 55px 22px;
+  margin: 25px 0;
+}
+
+.quiz-section .section-head h2,
+.quiz-section .section-head p {
+  color: white;
+}
+
+.quiz-card {
+  max-width: 760px;
+  margin: auto;
+  background: white;
+  color: var(--ink);
+  border-radius: 23px;
+  padding: 30px;
+  box-shadow: 0 20px 55px #0f172a45;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #4338ca;
+  font-weight: 900;
+}
+
+.progress {
+  height: 11px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 16px 0 25px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  transition: width .3s;
+}
+
+#question {
+  font-size: 1.35rem;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.option {
+  background: #eef2ff;
+  border: 2px solid #c7d2fe;
+  border-radius: 13px;
+  padding: 14px;
+  color: #3730a3;
+  font-weight: 800;
+  text-align: left;
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.option.correct {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+
+.option.wrong {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+#feedback {
+  min-height: 55px;
+  margin: 18px 0;
+  font-weight: 700;
+}
+
+.quiz-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quiz-controls button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 900;
+}
+
+#nextBtn,
+#restartBtn {
+  background: var(--purple);
+  color: white;
+}
+
+#nextBtn:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+}
+
+#restartBtn {
+  display: none;
+}
+
+#quizResult {
+  text-align: center;
+  padding: 15px;
+}
+
+#quizResult h3 {
+  font-size: 2rem;
+  color: var(--purple);
+}
+
+/* FAQ AND FOOTER */
+
+.faq details {
+  background: white;
+  border: 1px solid #e7eaf4;
+  border-radius: 13px;
+  padding: 16px 19px;
+  margin: 10px 0;
+}
+
+.faq summary {
+  font-weight: 900;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.faq details p {
+  color: var(--muted);
+  padding-top: 10px;
+}
+
+footer {
+  background: #172554;
+  color: #e0e7ff;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 50px;
+}
+
+footer strong {
+  color: white;
+}
+
+.backtop {
+  display: inline-block;
+  margin-top: 12px;
+  color: #bfdbfe;
+}
+
+@media(max-width: 720px) {
+  header {
+    position: relative;
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 60px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 52px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">🔢 Integer World</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#learn">Learn</a>
+    <a href="#numberline">Number Line</a>
+    <a href="#examples">Real Life</a>
+    <a href="#practice">Practice</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <span class="eyebrow">Your complete integer learning adventure</span>
+
+  <h1>Welcome to <span>Integer World!</span></h1>
+
+  <p>
+    Discover positive integers, negative integers, zero,
+    the baseline, opposites, absolute value, and real-life
+    examples with clear explanations and interactive activities.
+  </p>
+
+  <div class="actions">
+    <a class="btn" href="#learn">Start learning ↓</a>
+    <a class="btn secondary" href="#quiz">Challenge yourself ⭐</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <strong>4</strong>
+      <small>Integer basics</small>
+    </div>
+
+    <div class="stat">
+      <strong>−∞ to +∞</strong>
+      <small>Number line</small>
+    </div>
+
+    <div class="stat">
+      <strong>20</strong>
+      <small>Quiz questions</small>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- LESSON 1 -->
+
+<section id="learn">
+  <div class="section-head">
+    <span class="kicker">Lesson 01 · The foundations</span>
+    <h2 class="section-title">What are integers?</h2>
+    <p>
+      Integers are whole numbers that include positive numbers,
+      negative numbers, and zero. They do not include fractions
+      or decimals.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card positive">
+      <div class="symbol">➕</div>
+      <h3>Positive integers</h3>
+      <p>
+        Positive integers are whole numbers greater than zero.
+        They are written to the right of zero on a number line.
+      </p>
+      <div class="big">+1, +2, +3, +4…</div>
+      <p>Examples: +12 points, +8 floors above ground, or +6°C.</p>
+    </article>
+
+    <article class="card negative">
+      <div class="symbol">➖</div>
+      <h3>Negative integers</h3>
+      <p>
+        Negative integers are whole numbers less than zero.
+        They are written to the left of zero.
+      </p>
+      <div class="big">−1, −2, −3, −4…</div>
+      <p>Examples: −5°C, a $20 debt (−20), or 3 floors below ground (−3).</p>
+    </article>
+
+    <article class="card zero">
+      <div class="symbol">⭕</div>
+      <h3>Zero</h3>
+      <p>
+        Zero is the boundary between positive and negative integers.
+        It represents no change or a neutral starting point.
+      </p>
+      <div class="big">0</div>
+      <p>Zero is neither positive nor negative. It is an integer.</p>
+    </article>
+
+    <article class="card opposites">
+      <div class="symbol">↔️</div>
+      <h3>Opposite integers</h3>
+      <p>
+        Opposites have the same distance from zero but lie
+        on different sides of zero.
+      </p>
+      <div class="big">+5 and −5</div>
+      <p>They are equally far from zero in opposite directions.</p>
+    </article>
+
+  </div>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    The set of integers is often written as
+    ℤ: {…, −3, −2, −1, 0, 1, 2, 3, …}.
+    The dots mean the numbers continue forever in both directions.
+  </div>
+</section>
+
+<!-- LESSON 2 -->
+
+<section id="numberline">
+  <div class="section-head">
+    <span class="kicker">Lesson 02 · Visual learning</span>
+    <h2 class="section-title">The integer number line</h2>
+    <p>
+      A number line helps us see the position, order,
+      distance, and direction of integers.
+    </p>
+  </div>
+
+  <div class="numberline-wrap">
+
+    <div class="numberline-scroll">
+      <div class="numberline">
+
+        <div class="tick neg">−6<span class="dot"></span></div>
+        <div class="tick neg">−5<span class="dot"></span></div>
+        <div class="tick neg">−4<span class="dot"></span></div>
+        <div class="tick neg">−3<span class="dot"></span></div>
+        <div class="tick neg">−2<span class="dot"></span></div>
+        <div class="tick neg">−1<span class="dot"></span></div>
+
+        <div class="tick zero-tick">0<span class="dot"></span></div>
+
+        <div class="tick pos">+1<span class="dot"></span></div>
+        <div class="tick pos">+2<span class="dot"></span></div>
+        <div class="tick pos">+3<span class="dot"></span></div>
+        <div class="tick pos">+4<span class="dot"></span></div>
+        <div class="tick pos">+5<span class="dot"></span></div>
+        <div class="tick pos">+6<span class="dot"></span></div>
+
+      </div>
+    </div>
+
+    <div class="line-legend">
+      <span>
+        <i class="legend-dot" style="background:#dc4b55"></i>
+        Negative
+      </span>
+
+      <span>
+        <i class="legend-dot" style="background:#d99a18"></i>
+        Zero / baseline
+      </span>
+
+      <span>
+        <i class="legend-dot" style="background:#159b69"></i>
+        Positive
+      </span>
+    </div>
+
+    <div class="note">
+      <strong>How to read it:</strong>
+      Moving right means the value increases.
+      Moving left means the value decreases.
+      Every step between neighboring integers has a distance of one unit.
+    </div>
+
+    <div class="interactive-line">
+      <label for="numberSlider">Explore a number: move the slider</label>
+
+      <input
+        id="numberSlider"
+        type="range"
+        min="-10"
+        max="10"
+        value="3"
+      >
+
+      <div id="chosenNumber">+3</div>
+      <p id="chosenExplain">
+        +3 is a positive integer, 3 units to the right of zero.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="two-col" style="margin-top:22px">
+
+    <article class="panel">
+      <h3>📍 What is the baseline?</h3>
+      <p>
+        The baseline is the reference level used to describe
+        whether a value is above, below, or exactly at a chosen
+        starting point. On the standard integer number line,
+        zero is the central reference point.
+      </p>
+
+      <ul>
+        <li>Values to the right of zero are positive.</li>
+        <li>Values to the left of zero are negative.</li>
+        <li>Zero separates the positive and negative sides.</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h3>🧭 Direction matters</h3>
+      <p>Imagine standing at zero.</p>
+
+      <ul>
+        <li>Walk 4 steps right: you reach +4.</li>
+        <li>Walk 4 steps left: you reach −4.</li>
+        <li>Walk 4 steps left, then 4 right: you return to zero.</li>
+      </ul>
+
+      <p class="formula">Right = increase · Left = decrease</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- LESSON 3 -->
+
+<section id="opposites">
+  <div class="section-head">
+    <span class="kicker">Lesson 03 · Distance from zero</span>
+    <h2 class="section-title">Opposites and absolute value</h2>
+    <p>
+      Opposite numbers point in different directions,
+      while absolute value measures distance without
+      considering direction.
+    </p>
+  </div>
+
+  <div class="two-col">
+
+    <article class="panel">
+      <h3>↔️ Finding the opposite</h3>
+      <p>
+        To find the opposite of an integer, change its sign.
+        Keep the same number of units.
+      </p>
+
+      <p class="formula">Opposite of +9 = −9</p>
+      <p class="formula">Opposite of −12 = +12</p>
+      <p class="formula">Opposite of 0 = 0</p>
+
+      <p>
+        Zero is its own opposite because it is not on either
+        side of zero.
+      </p>
+    </article>
+
+    <article class="panel">
+      <h3>📏 Absolute value</h3>
+      <p>
+        Absolute value is the distance between a number
+        and zero on the number line. Distance is never negative.
+      </p>
+
+      <p class="formula">|+6| = 6</p>
+      <p class="formula">|−6| = 6</p>
+      <p class="formula">|0| = 0</p>
+
+      <p>The vertical bars | | mean “absolute value of.”</p>
+    </article>
+
+  </div>
+
+  <div class="note">
+    <strong>Important difference:</strong>
+    The opposite of −8 is +8, but the absolute value of −8 is 8.
+    The opposite changes direction; absolute value tells only the distance.
+  </div>
+</section>
+
+<!-- LESSON 4 -->
+
+<section id="compare">
+  <div class="section-head">
+    <span class="kicker">Lesson 04 · Ordering integers</span>
+    <h2 class="section-title">Compare and order integers</h2>
+    <p>
+      On a number line, the number farther to the right
+      is always greater.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <h3>Greater than (&gt;)</h3>
+      <p>7 is to the right of 2.</p>
+      <div class="big">7 &gt; 2</div>
+    </article>
+
+    <article class="card">
+      <h3>Less than (&lt;)</h3>
+      <p>−6 is to the left of −2.</p>
+      <div class="big">−6 &lt; −2</div>
+    </article>
+
+    <article class="card">
+      <h3>Equal to (=)</h3>
+      <p>The values are exactly the same.</p>
+      <div class="big">−4 = −4</div>
+    </article>
+
+  </div>
+
+  <div class="two-col" style="margin-top:20px">
+
+    <article class="panel">
+      <h3>Which negative number is greater?</h3>
+      <p>
+        Think about −2 and −9. Since −2 is closer to zero
+        and farther right on the number line, it is greater.
+      </p>
+      <p class="formula">−2 &gt; −9</p>
+    </article>
+
+    <article class="panel">
+      <h3>Order from least to greatest</h3>
+      <p>Example: 4, −3, 0, −8, 2</p>
+      <p class="formula">−8, −3, 0, 2, 4</p>
+      <p>Start at the far left of the number line and move right.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- REAL LIFE EXAMPLES -->
+
+<section id="examples">
+  <div class="section-head">
+    <span class="kicker">Lesson 05 · Integers around us</span>
+    <h2 class="section-title">Real-life examples of integers</h2>
+    <p>
+      Integers are useful whenever we describe values above
+      and below a reference point, gains and losses,
+      or movement in opposite directions.
+    </p>
+  </div>
+
+  <div class="example-list">
+
+    <article class="example">
+      <div class="emoji">🌡️</div>
+      <div>
+        <h3>Temperature</h3>
+        <p>
+          +18°C is 18 degrees above zero.
+          −7°C is 7 degrees below zero.
+          A change from −2°C to +3°C is an increase of 5 degrees.
+        </p>
+      </div>
+    </article>
+
+    <article class="example">
+      <div class="emoji">💰</div>
+      <div>
+        <h3>Money, savings and debt</h3>
+        <p>
+          +$40 can represent a gain or money received.
+          −$40 can represent a debt, loss, or amount owed.
+          Zero can represent a balanced account.
+        </p>
+      </div>
+    </article>
+
+    <article class="example">
+      <div class="emoji">🏔️</div>
+      <div>
+        <h3>Elevation</h3>
+        <p>
+          +250 m can represent a location 250 metres above sea level.
+          −30 m can represent a location 30 metres below sea level.
+        </p>
+      </div>
+    </article>
+
+    <article class="example">
+      <div class="emoji">🏢</div>
+      <div>
+        <h3>Floors in a building</h3>
+        <p>
+          Ground level can be represented by 0.
+          Floors above ground are positive;
+          basement floors can be represented by negative integers.
+        </p>
+      </div>
+    </article>
+
+    <article class="example">
+      <div class="emoji">⚽</div>
+      <div>
+        <h3>Sports scores and points</h3>
+        <p>
+          A team may gain +3 points or receive a −1 point penalty.
+          Positive and negative values can represent changes in a score.
+        </p>
+      </div>
+    </article>
+
+    <article class="example">
+      <div class="emoji">🌊</div>
+      <div>
+        <h3>Sea level and depth</h3>
+        <p>
+          A point above a chosen sea-level reference can be positive,
+          while a depth below that reference can be negative.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PRACTICE -->
+
+<section id="practice">
+  <div class="section-head">
+    <span class="kicker">Try it yourself · Instant feedback</span>
+    <h2 class="section-title">Quick practice station</h2>
+    <p>
+      Answer the question below. You can try again if your
+      first answer is not correct.
+    </p>
+  </div>
+
+  <div class="practice">
+    <span class="pill">Question of the moment</span>
+
+    <h3 id="practiceQuestion" style="margin-top:10px;color:#172554">
+      What is the opposite of −11?
+    </h3>
+
+    <div class="practice-row">
+      <input
+        id="practiceAnswer"
+        type="text"
+        placeholder="Type your answer"
+        aria-label="Your answer"
+      >
+
+      <button id="checkPractice">Check answer</button>
+      <button id="newPractice">New question</button>
+    </div>
+
+    <p id="practiceFeedback" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="quiz-section" id="quiz">
+  <div class="section-head">
+    <span class="kicker">Final challenge</span>
+    <h2 class="section-title">🎯 Integer Master Quiz</h2>
+    <p>
+      20 questions covering integer basics, number lines,
+      opposites, absolute value, comparisons, and integer knowledge.
+    </p>
+  </div>
+
+  <div class="quiz-card">
+
+    <div id="quizGame">
+
+      <div class="quiz-meta">
+        <span id="questionNumber">Question 1 / 20</span>
+        <span>⭐ Score: <span id="score">0</span></span>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <h3 id="question">Loading question…</h3>
+
+      <div class="options" id="options"></div>
+
+      <p id="feedback" aria-live="polite"></p>
+
+      <div class="quiz-controls">
+        <span id="answeredCount">0 answered</span>
+        <button id="nextBtn" disabled>Next question →</button>
+      </div>
+
+    </div>
+
+    <div id="quizResult" hidden>
+      <div style="font-size:3rem">🏆</div>
+      <h3 id="finalScore">0 / 20</h3>
+      <p id="finalMessage"></p>
+      <p id="finalDetail"></p>
+      <button id="restartBtn">↻ Try again</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq" id="faq">
+  <div class="section-head">
+    <span class="kicker">Review</span>
+    <h2 class="section-title">Frequently asked questions</h2>
+    <p>Use these quick answers to check your understanding.</p>
+  </div>
+
+  <details>
+    <summary>Is zero a positive integer or a negative integer?</summary>
+    <p>
+      Zero is neither positive nor negative.
+      It is an integer and sits between negative and positive integers.
+    </p>
+  </details>
+
+  <details>
+    <summary>Are all whole numbers integers?</summary>
+    <p>
+      Yes. Whole numbers (0, 1, 2, 3, …) are integers.
+      Integers also include negative whole numbers.
+    </p>
+  </details>
+
+  <details>
+    <summary>Are fractions and decimals integers?</summary>
+    <p>
+      No. Numbers such as 1/2, −3.5, and 2.75 are not integers
+      because they are not whole-number values.
+    </p>
+  </details>
+
+  <details>
+    <summary>Can a negative number be greater than another negative number?</summary>
+    <p>
+      Yes. For example, −2 is greater than −8 because
+      −2 is farther to the right on the number line.
+    </p>
+  </details>
+
+  <details>
+    <summary>What is the opposite of zero?</summary>
+    <p>
+      The opposite of zero is zero. It is the same distance
+      from zero as itself: zero units.
+    </p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>🔢 Integer World</strong> · Learn Mathematics the Fun Way!</p>
+  <p>Positive · Negative · Zero · Baseline · Opposites · Absolute Value</p>
+  <a class="backtop" href="#home">Back to top ↑</a>
+  <p style="margin-top:14px">
+    Keep exploring, keep practicing, and remember:
+    every expert was once a beginner.
+  </p>
+</footer>
+
+<script>
+"use strict";
+
+// INTERACTIVE NUMBER LINE
+
+const slider = document.getElementById("numberSlider");
+const chosenNumber = document.getElementById("chosenNumber");
+const chosenExplain = document.getElementById("chosenExplain");
+
+function updateNumberLine() {
+  const n = Number(slider.value);
+
+  chosenNumber.textContent = n > 0 ? `+${n}` : String(n);
+
+  if (n > 0) {
+    chosenExplain.textContent =
+      `This is a positive integer, ${n} units to the right of zero.`;
+  } else if (n < 0) {
+    chosenExplain.textContent =
+      `This is a negative integer, ${Math.abs(n)} units to the left of zero.`;
+  } else {
+    chosenExplain.textContent =
+      "Zero is neither positive nor negative. It is the reference point between them.";
+  }
+}
+
+slider.addEventListener("input", updateNumberLine);
+updateNumberLine();
+
+// QUICK PRACTICE QUESTIONS
+
+const practiceQuestions = [
+  {
+    q: "What is the opposite of −11?",
+    a: ["11", "+11"],
+    why: "The opposite changes the sign, so the opposite of −11 is +11."
+  },
+  {
+    q: "What is |−14|?",
+    a: ["14", "+14"],
+    why: "Absolute value is distance from zero, so |−14| = 14."
+  },
+  {
+    q: "Which is greater: −3 or −8?",
+    a: ["-3", "−3"],
+    why: "−3 is to the right of −8, so −3 is greater."
+  },
+  {
+    q: "Calculate: −5 + 9",
+    a: ["4", "+4"],
+    why: "Different signs: 9 − 5 = 4."
+  },
+  {
+    q: "Calculate: 7 − (−2)",
+    a: ["9", "+9"],
+    why: "Subtracting a negative is adding the positive: 7 + 2 = 9."
+  },
+  {
+    q: "What integer represents 6 floors below ground?",
+    a: ["-6", "−6"],
+    why: "Below the reference level is represented by a negative integer: −6."
+  }
+];
+
+let practiceIndex = 0;
+
+function newPractice() {
+  practiceIndex = Math.floor(Math.random() * practiceQuestions.length);
+
+  document.getElementById("practiceQuestion").textContent =
+    practiceQuestions[practiceIndex].q;
+
+  document.getElementById("practiceAnswer").value = "";
+  document.getElementById("practiceFeedback").textContent = "";
+}
+
+document.getElementById("newPractice").addEventListener("click", newPractice);
+
+document.getElementById("checkPractice").addEventListener("click", () => {
+  const entered = document.getElementById("practiceAnswer")
+    .value.trim().replace("−", "-");
+
+  const accepted = practiceQuestions[practiceIndex].a
+    .map(x => x.replace("−", "-"));
+
+  const feedback = document.getElementById("practiceFeedback");
+
+  if (!entered) {
+    feedback.textContent = "Please type an answer first.";
+    feedback.style.color = "#b45309";
+    return;
+  }
+
+  if (accepted.includes(entered)) {
+    feedback.textContent =
+      "✓ Correct! " + practiceQuestions[practiceIndex].why;
+
+    feedback.style.color = "#15803d";
+  } else {
+    feedback.textContent =
+      "Not quite. Try again! Hint: " +
+      practiceQuestions[practiceIndex].why;
+
+    feedback.style.color = "#dc2626";
+  }
+});
+
+document.getElementById("practiceAnswer").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    document.getElementById("checkPractice").click();
+  }
+});
+
+// QUIZ QUESTIONS
+
+const questions = [
+  {
+    q: "Which of these is a positive integer?",
+    o: ["−6", "0", "+6", "2.5"],
+    a: "+6",
+    e: "Positive integers are whole numbers greater than zero."
+  },
+  {
+    q: "Which number is neither positive nor negative?",
+    o: ["−1", "0", "+1", "−10"],
+    a: "0",
+    e: "Zero is the boundary between negative and positive integers."
+  },
+  {
+    q: "What is the opposite of +12?",
+    o: ["+12", "−12", "0", "+1"],
+    a: "−12",
+    e: "The opposite has the same distance from zero but the other direction."
+  },
+  {
+    q: "Where are negative integers located on a number line?",
+    o: ["Right of zero", "Left of zero", "Only at zero", "Above zero"],
+    a: "Left of zero",
+    e: "Negative integers are to the left of zero."
+  },
+  {
+    q: "What is the opposite of −9?",
+    o: ["−9", "+9", "0", "−1"],
+    a: "+9",
+    e: "Change the sign to find the opposite."
+  },
+  {
+    q: "What is the absolute value of −15?",
+    o: ["−15", "+15", "0", "1"],
+    a: "+15",
+    e: "Absolute value is distance from zero, so it cannot be negative."
+  },
+  {
+    q: "Which comparison is correct?",
+    o: ["−7 > −2", "−7 < −2", "−2 < −7", "−7 = −2"],
+    a: "−7 < −2",
+    e: "−7 is farther left than −2, so it is smaller."
+  },
+  {
+    q: "Which list is ordered from least to greatest?",
+    o: ["3, 0, −2", "−5, −1, 0, 4", "0, −1, 1", "5, 2, −3"],
+    a: "−5, −1, 0, 4",
+    e: "Move from left to right on the number line."
+  },
+  {
+    q: "Calculate: −4 + (−3)",
+    o: ["−7", "+7", "−1", "+1"],
+    a: "−7",
+    e: "When adding two negative integers, add their absolute values and keep the negative sign."
+  },
+  {
+    q: "Calculate: −8 + 5",
+    o: ["−13", "+13", "−3", "+3"],
+    a: "−3",
+    e: "Subtract 5 from 8 and keep the sign of the number with the larger absolute value."
+  },
+  {
+    q: "Calculate: 6 − (−4)",
+    o: ["2", "−2", "10", "−10"],
+    a: "10",
+    e: "Subtracting a negative is the same as adding: 6 + 4 = 10."
+  },
+  {
+    q: "Calculate: −3 × 5",
+    o: ["+15", "−15", "−8", "+8"],
+    a: "−15",
+    e: "Different signs when multiplying give a negative answer."
+  },
+  {
+    q: "Calculate: −6 × −2",
+    o: ["−12", "+12", "−8", "+8"],
+    a: "+12",
+    e: "Matching signs when multiplying give a positive answer."
+  },
+  {
+    q: "Calculate: −24 ÷ 6",
+    o: ["+4", "−4", "−18", "+18"],
+    a: "−4",
+    e: "Different signs when dividing give a negative answer."
+  },
+  {
+    q: "What integer represents $30 owed?",
+    o: ["+30", "−30", "0", "+3"],
+    a: "−30",
+    e: "A debt or amount owed can be represented by a negative value."
+  },
+  {
+    q: "A diver is 8 metres below sea level. Which integer describes the position?",
+    o: ["+8", "−8", "0", "+80"],
+    a: "−8",
+    e: "Below the reference level is represented by a negative integer."
+  },
+  {
+    q: "What is the opposite of zero?",
+    o: ["+1", "−1", "0", "There is no opposite"],
+    a: "0",
+    e: "Zero is its own opposite because it is zero units from zero."
+  },
+  {
+    q: "Which number is closest to zero?",
+    o: ["−9", "+4", "−2", "+7"],
+    a: "−2",
+    e: "The distance of −2 from zero is 2, the smallest distance listed."
+  },
+  {
+    q: "Calculate: −10 + 10",
+    o: ["−20", "+20", "0", "10"],
+    a: "0",
+    e: "A number plus its opposite equals zero."
+  },
+  {
+    q: "Which statement about integers is true?",
+    o: [
+      "Fractions are always integers",
+      "Zero is not an integer",
+      "Integers include negative whole numbers, zero, and positive whole numbers",
+      "All decimals are integers"
+    ],
+    a: "Integers include negative whole numbers, zero, and positive whole numbers",
+    e: "Integers are whole-number values extending in both directions from zero."
+  }
+];
+
+// QUIZ SYSTEM
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const feedbackEl = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+
+function loadQuestion() {
+  answered = false;
+
+  const q = questions[current];
+
+  document.getElementById("questionNumber").textContent =
+    `Question ${current + 1} / ${questions.length}`;
+
+  document.getElementById("score").textContent = score;
+
+  document.getElementById("answeredCount").textContent =
+    `${current} answered`;
+
+  document.getElementById("progressBar").style.width =
+    `${(current / questions.length) * 100}%`;
+
+  questionEl.textContent = q.q;
+  feedbackEl.textContent = "";
+
+  nextBtn.disabled = true;
+
+  nextBtn.textContent =
+    current === questions.length - 1
+      ? "See results 🏆"
+      : "Next question →";
+
+  optionsEl.innerHTML = "";
+
+  q.o.forEach(option => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => checkAnswer(option));
+
+    optionsEl.appendChild(button);
+  });
+}
+
+function checkAnswer(choice) {
+  if (answered) return;
+
+  answered = true;
+
+  const q = questions[current];
+  const buttons = optionsEl.querySelectorAll("button");
+
+  buttons.forEach(button => {
+    button.disabled = true;
+
+    if (button.textContent === q.a) {
+      button.classList.add("correct");
+    }
+
+    if (button.textContent === choice && choice !== q.a) {
+      button.classList.add("wrong");
+    }
+  });
+
+  if (choice === q.a) {
+    score++;
+
+    feedbackEl.textContent = "🎉 Correct! " + q.e;
+    feedbackEl.style.color = "#15803d";
+  } else {
+    feedbackEl.textContent =
+      "Not quite. The correct answer is " + q.a + ". " + q.e;
+
+    feedbackEl.style.color = "#dc2626";
+  }
+
+  document.getElementById("score").textContent = score;
+
+  document.getElementById("answeredCount").textContent =
+    `${current + 1} answered`;
+
+  document.getElementById("progressBar").style.width =
+    `${((current + 1) / questions.length) * 100}%`;
+
+  nextBtn.disabled = false;
+}
+
+function showResults() {
+  document.getElementById("quizGame").hidden = true;
+  document.getElementById("quizResult").hidden = false;
+
+  document.getElementById("finalScore").textContent =
+    `${score} / ${questions.length}`;
+
+  const percent = Math.round(score / questions.length * 100);
+
+  let message;
+
+  if (score === questions.length) {
+    message = "🌟 Perfect score! You are an Integer World champion!";
+  } else if (percent >= 80) {
+    message = "🏅 Excellent work! You understand integers very well.";
+  } else if (percent >= 60) {
+    message = "👏 Good job! Review a few lessons and keep practicing.";
+  } else if (percent >= 40) {
+    message = "💪 You are making progress. Revisit the examples and try again.";
+  } else {
+    message = "📚 Keep learning! Start with the basics and give the quiz another try.";
+  }
+
+  document.getElementById("finalMessage").textContent = message;
+
+  document.getElementById("finalDetail").textContent =
+    `You answered ${score} correctly and ${questions.length - score} incorrectly (${percent}%).`;
+
+  document.getElementById("restartBtn").style.display = "inline-block";
+
+  document.getElementById("progressBar").style.width = "100%";
+}
+
+nextBtn.addEventListener("click", () => {
+  if (!answered) return;
+
+  current++;
+
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+});
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+  current = 0;
+  score = 0;
+  answered = false;
+
+  document.getElementById("quizResult").hidden = true;
+  document.getElementById("quizGame").hidden = false;
+  document.getElementById("restartBtn").style.display = "none";
+
+  loadQuestion();
+});
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
